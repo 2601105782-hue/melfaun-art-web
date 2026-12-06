@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log-In Page — Melfauna</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <main class="login-wrapper">
+    <div class="login-box">
+      <!-- Left Visual Box -->
+      <div class="login-visual">
+        <img
+          src="login.gif"
+          alt="Login Visual"
+          class="login-visual-img"
+          onload="this.nextElementSibling.style.display='none'"
+          onerror="this.style.display='none'"
+        />
+        <div class="visual-fallback" aria-hidden="true">&#10024;</div>
+      </div>
+
+      <!-- Right Form Box -->
+      <div class="login-panel">
+        <div class="avatar-icon" aria-hidden="true">&#128100;</div>
+
+        <form id="authForm" class="auth-form">
+          <input
+            type="text"
+            id="usernameInput"
+            class="rect-input"
+            placeholder="Username"
+            aria-label="Username"
+            required
+          />
+
+          <input
+            type="email"
+            id="emailInput"
+            class="rect-input hidden"
+            placeholder="Email Address"
+            aria-label="Email Address"
+          />
+
+          <input
+            type="password"
+            id="passwordInput"
+            class="rect-input"
+            placeholder="Password"
+            aria-label="Password"
+            required
+          />
+
+          <p id="statusMsg" class="status-msg" aria-live="polite"></p>
+
+          <!-- Wide Primary Pill Button -->
+          <button type="submit" id="primarySubmitBtn" class="pill-btn-dark">
+            Log In
+          </button>
+
+          <!-- Two Smaller Secondary Pill Buttons at Bottom -->
+          <div class="pill-row">
+            <button type="button" id="toggleSignUpBtn" class="pill-btn-white">
+              Sign Up
+            </button>
+            <a href="index.html" id="cancelBtn" class="pill-btn-white">
+              Cancel
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Sync Dark Mode from Welcome Page (index.html)
+    const savedTheme = localStorage.getItem("siteTheme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.body.classList.toggle("dark-mode", savedTheme ? savedTheme === "dark" : prefersDark);
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "siteTheme") {
+        document.body.classList.toggle("dark-mode", e.newValue === "dark");
+      }
+    });
+
+    const authForm = document.getElementById("authForm");
+    const usernameInput = document.getElementById("usernameInput");
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const primarySubmitBtn = document.getElementById("primarySubmitBtn");
+    const toggleSignUpBtn = document.getElementById("toggleSignUpBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    let isSignUp = false;
+
+    toggleSignUpBtn.addEventListener("click", () => {
+      isSignUp = !isSignUp;
+      statusMsg.textContent = "";
+
+      if (isSignUp) {
+        emailInput.classList.remove("hidden");
+        emailInput.required = true;
+        primarySubmitBtn.textContent = "Create Account";
+        toggleSignUpBtn.textContent = "Log In";
+      } else {
+        emailInput.classList.add("hidden");
+        emailInput.required = false;
+        emailInput.value = "";
+        primarySubmitBtn.textContent = "Log In";
+        toggleSignUpBtn.textContent = "Sign Up";
+      }
+    });
+
+    authForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      if (!username || !password) {
+        statusMsg.textContent = "Please enter both a username and password.";
+        return;
+      }
+
+      let existingAccount = null;
+      try {
+        const existingRaw = localStorage.getItem("siteAccount");
+        existingAccount = existingRaw ? JSON.parse(existingRaw) : null;
+      } catch (err) {
+        existingAccount = null;
+      }
+
+      const fallbackEmail =
+        username.toLowerCase().replace(/\s+/g, "") + "@example.com";
+
+      const email = isSignUp
+        ? (emailInput.value.trim() || fallbackEmail)
+        : (existingAccount && existingAccount.username === username && existingAccount.email) ||
+          fallbackEmail;
+
+      const accountData = {
+        ...(existingAccount && existingAccount.username === username ? existingAccount : {}),
+        username,
+        email,
+        createdAt:
+          (existingAccount && existingAccount.username === username && existingAccount.createdAt) ||
+          new Date().toLocaleDateString()
+      };
+
+      localStorage.setItem("siteAccount", JSON.stringify(accountData));
+      window.location.href = "home.html";
+    });
+  </script>
+</body>
+</html>

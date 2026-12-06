@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacts — Melfauna</title>
+  <link rel="stylesheet" href="contacts.css" />
+</head>
+<body>
+  <div class="app-window">
+    <header class="top-header">
+      <div class="search-area">
+        <input
+          type="search"
+          id="contactsSearch"
+          class="search-input"
+          placeholder="Search contact channels..."
+          aria-label="Search contact channels"
+        />
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+      </div>
+      <a href="user-profile.html" class="account-controls">
+        <span id="accountLabel" class="account-label">Guest</span>
+        <span class="profile-btn" aria-hidden="true">
+          <img id="miniAvatarImg" class="mini-avatar-img hidden" alt="" />
+          <span id="miniAvatarFallback">&#128100;</span>
+        </span>
+      </a>
+    </header>
+
+    <nav class="sub-nav" aria-label="Primary Navigation">
+      <div class="nav-links">
+        <a href="index.html" class="nav-pill">Front</a>
+        <a href="home.html" class="nav-pill">Home</a>
+        <a href="profile.html" class="nav-pill">Profile</a>
+        <a href="about.html" class="nav-pill">About</a>
+        <a href="gallery.html" class="nav-pill">Gallery</a>
+        <a href="commission.html" class="nav-pill">Commission</a>
+        <a href="terms.html" class="nav-pill">Terms and Condition</a>
+        <a href="contacts.html" class="nav-pill active">Contacts</a>
+      </div>
+      <a href="home.html" class="next-arrow" aria-label="Back to Home">&#8594;</a>
+    </nav>
+
+    <main class="contacts-main">
+      <section class="channels-center-card" aria-label="Social and Contact Channels">
+        <span class="section-tag">CHANNELS</span>
+        <h1>Find Melfauna</h1>
+        <p class="sidebar-sub">Tap any channel banner below to open my account directly.</p>
+
+        <div id="channelList" class="channel-list">
+          <!-- Instagram -->
+          <a
+            href="https://www.instagram.com/melfauna?gwpx=MXJ1cjIxenduajducw=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="side-pill"
+          >
+            <span class="channel-left">
+              <span class="channel-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </span>
+              <span class="channel-info">
+                <span class="channel-name">Instagram</span>
+                <span class="channel-handle">@melfauna</span>
+              </span>
+            </span>
+            <span class="channel-action-tag">Open &#8599;</span>
+          </a>
+
+          <!-- Discord -->
+          <a
+            href="https://discord.gg/eJUvFUHUt4"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="side-pill"
+          >
+            <span class="channel-left">
+              <span class="channel-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04c-1.72.3-3.36.82-4.89 1.52a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.07 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/>
+                </svg>
+              </span>
+              <span class="channel-info">
+                <span class="channel-name">Discord</span>
+                <span class="channel-handle">melfauna</span>
+              </span>
+            </span>
+            <span class="channel-action-tag">Open &#8599;</span>
+          </a>
+
+          <!-- TikTok -->
+          <a
+            href="https://www.tiktok.com/@mel_fauna?_r=1&_t=ZS-9BpAGGU8xAF"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="side-pill"
+          >
+            <span class="channel-left">
+              <span class="channel-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/>
+                </svg>
+              </span>
+              <span class="channel-info">
+                <span class="channel-name">TikTok</span>
+                <span class="channel-handle">@melfauna</span>
+              </span>
+            </span>
+            <span class="channel-action-tag">Open &#8599;</span>
+          </a>
+
+          <!-- Email -->
+          <a
+            href="mailto:akaciagrel@gmail.com"
+            class="side-pill"
+          >
+            <span class="channel-left">
+              <span class="channel-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+              <span class="channel-info">
+                <span class="channel-name">Email</span>
+                <span class="channel-handle">akaciagrel@gmail.com</span>
+              </span>
+            </span>
+            <span class="channel-action-tag">Mail &#8599;</span>
+          </a>
+        </div>
+
+        <p id="emptyChannelMsg" class="empty-msg hidden">No contact channels match your search.</p>
+      </section>
+    </main>
+
+    <footer class="contacts-footer">
+      <div class="footer-left">
+        <a href="terms.html" class="footer-pill">Terms and Condition</a>
+      </div>
+      <div class="footer-right">
+         <span>Contacts &bull; Melfauna</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Sync Dark Mode from Welcome Page (index.html)
+    const savedTheme = localStorage.getItem("siteTheme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.body.classList.toggle("dark-mode", savedTheme ? savedTheme === "dark" : prefersDark);
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "siteTheme") {
+        document.body.classList.toggle("dark-mode", e.newValue === "dark");
+      }
+    });
+
+    // Sync visitor account & avatar
+    const accountLabel = document.getElementById("accountLabel");
+    const miniAvatarImg = document.getElementById("miniAvatarImg");
+    const miniAvatarFallback = document.getElementById("miniAvatarFallback");
+
+    let account = null;
+    try {
+      const raw = localStorage.getItem("siteAccount");
+      account = raw ? JSON.parse(raw) : null;
+    } catch (err) {
+      account = null;
+    }
+
+    if (account && (account.username || account.name)) {
+      accountLabel.textContent = account.username || account.name;
+      if (account.avatar) {
+        miniAvatarImg.src = account.avatar;
+        miniAvatarImg.classList.remove("hidden");
+        miniAvatarFallback.classList.add("hidden");
+      }
+    } else {
+      accountLabel.textContent = "Guest";
+    }
+
+    // Filter channel banners via top search bar
+    const searchInput = document.getElementById("contactsSearch");
+    const sidePills = Array.from(document.querySelectorAll(".side-pill"));
+    const emptyChannelMsg = document.getElementById("emptyChannelMsg");
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      sidePills.forEach((pill) => {
+        const match = !query || pill.textContent.toLowerCase().includes(query);
+        pill.classList.toggle("hidden", !match);
+        if (match) visibleCount++;
+      });
+
+      emptyChannelMsg.classList.toggle("hidden", visibleCount > 0);
+    });
+  </script>
+  <footer class="split-footer">
+      <!-- your footer code -->
+    </footer>
+  </div>
+
+  <!-- Put your existing script(s) here -->
+  <script src="search.js"></script>
+</body>
+</html>

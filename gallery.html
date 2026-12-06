@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery Page — Melfauna</title>
+  <link rel="stylesheet" href="gallery.css" />
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery Page — Melfauna</title>
+  <link rel="icon" type="image/png" href="profile.jpg" />
+  <link rel="stylesheet" href="gallery.css" />
+</head>
+</head>
+<body>
+  <div class="app-window">
+    <header class="top-header">
+      <div class="search-area">
+        <input
+          type="search"
+          id="gallerySearch"
+          class="search-input"
+          placeholder="Search gallery..."
+          aria-label="Search gallery"
+        />
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+      </div>
+      <a href="user-profile.html" class="account-controls">
+        <span id="accountLabel" class="account-label">Guest</span>
+        <span class="profile-btn" aria-hidden="true">
+          <img id="miniAvatarImg" class="mini-avatar-img hidden" alt="" />
+          <span id="miniAvatarFallback">&#128100;</span>
+        </span>
+      </a>
+    </header>
+
+    <nav class="sub-nav" aria-label="Primary Navigation">
+      <div class="nav-links">
+        <a href="index.html" class="nav-pill">Front</a>
+        <a href="home.html" class="nav-pill">Home</a>
+        <a href="profile.html" class="nav-pill">Profile</a>
+        <a href="about.html" class="nav-pill">About</a>
+        <a href="gallery.html" class="nav-pill active">Gallery</a>
+        <a href="commission.html" class="nav-pill">Commission</a>
+        <a href="terms.html" class="nav-pill">Terms and Condition</a>
+        <a href="contacts.html" class="nav-pill">Contacts</a>
+      </div>
+      <a href="commission.html" class="next-arrow" aria-label="Next Page">&#8594;</a>
+    </nav>
+
+    <main class="gallery-main">
+      <div id="cardGrid" class="card-grid">
+        <button type="button" class="card-tile" data-title="Crow Lady" data-note="One of my art fight attacks">
+          <img
+            src="crow.jpg"
+            alt="Artwork 1"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 1</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Healer Dragon" data-note="One of my art fight attacks">
+          <img
+            src="dragon.jpg"
+            alt="Artwork 2"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 2</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Elf" data-note="One of my art fight attacks">
+          <img
+            src="elf.jpg"
+            alt="Artwork 3"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 3</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Flower Girl" data-note="One of my art fight attacks">
+          <img
+            src="flower.jpg"
+            alt="Artwork 4"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 4</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Newly Weds" data-note="An artwork made to celebrate pride month">
+          <img
+            src="gl.jpg"
+            alt="Artwork 5"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 5</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="JJ" data-note="A Thai Actor cosplaying as Lady Gaga">
+          <img
+            src="jj.jpg"
+            alt="Artwork 6"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 6</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Kim" data-note="A Thai actor that I like">
+          <img
+            src="kim.jpg"
+            alt="Artwork 7"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 7</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Girl with a Sword" data-note="Saw a person on pinterest and took inspiration">
+          <img
+            src="girl.jpg"
+            alt="Artwork 8"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 8</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Janka" data-note="A ship in an anime">
+          <img
+            src="janka.jpg"
+            alt="Artwork 9"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 9</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Sun Godess" data-note="An original character that I made as a Godess">
+          <img
+            src="sun.jpg"
+            alt="Artwork 10"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 10</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Skate" data-note="One of my art fight attacks">
+          <img
+            src="skate.jpg"
+            alt="Artwork 11"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 11</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Zanka" data-note="A fan art of an anime character">
+          <img
+            src="zanka.jpg"
+            alt="Artwork 12"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 12</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Uta" data-note="A fan art I made as a gift for my friend's birthday">
+          <img
+            src="onepiece.jpg"
+            alt="Artwork 13"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 13</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Sua" data-note="A fan art of a series I love">
+          <img
+            src="sua.jpg"
+            alt="Artwork 14"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 14</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Sewing lady" data-note="One of my art fight attacks">
+          <img
+            src="sew.jpg"
+            alt="Artwork 15"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 15</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Tamsy" data-note="A fan art of a character in an anime">
+          <img
+            src="tamsy.jpg"
+            alt="Artwork 16"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 16</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Scientist" data-note="One of my art fight attacks">
+          <img
+            src="potion.jpg"
+            alt="Artwork 17"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 17</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Eyes" data-note="Saw a person on pinterest and took inspiration">
+          <img
+            src="eyes.jpg"
+            alt="Artwork 18"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 18</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Two lovers" data-note="One of my art fight attacks">
+          <img
+            src="bl.jpg"
+            alt="Artwork 19"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 19</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Apollo and Hyacinthus" data-note="A fanart of a greek god and his lover">
+          <img
+            src="apollo.jpg"
+            alt="Artwork 20"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 20</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Altair" data-note="A character sheet of my oc">
+          <img
+            src="al.jpg"
+            alt="Artwork 21"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 21</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Calyx" data-note="A character sheet of my oc">
+          <img
+            src="calyx.jpg"
+            alt="Artwork 22"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 22</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Solene" data-note="A character sheet of my oc">
+          <img
+            src="sol.jpg"
+            alt="Artwork 23"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 23</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Seraphielle" data-note="A character sheet of my oc">
+          <img
+            src="sera.jpg"
+            alt="Artwork 24"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 24</span>
+        </button>
+
+        <button type="button" class="card-tile" data-title="Thalora" data-note="A character sheet of my oc">
+          <img
+            src="thalora.jpg"
+            alt="Artwork 25"
+            class="tile-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <span class="tile-label">Card 25</span>
+        </button>
+      </div>
+
+      <p id="emptyGalleryMsg" class="empty-msg hidden">No gallery cards match your search.</p>
+
+
+    </main>
+
+    <footer class="bottom-bar">
+      <span>Gallery &bull; Melfauna</span>
+    </footer>
+  </div>
+
+  <!-- Simple Preview Modal -->
+  <div id="previewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-preview-box">
+        <img id="modalImg" class="modal-img hidden" alt="" />
+        <span id="modalPlaceholder">Artwork Preview</span>
+      </div>
+      <h2 id="modalTitle">Artwork 1</h2>
+      <p id="modalNote" class="modal-note">Featured artwork sample #1</p>
+      <div class="modal-actions">
+        <a href="commission.html" class="nav-pill">Commission Similar</a>
+        <button type="button" id="closeModalBtn" class="secondary-pill">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sync Dark Mode from Welcome Page (index.html)
+    const savedTheme = localStorage.getItem("siteTheme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.body.classList.toggle("dark-mode", savedTheme ? savedTheme === "dark" : prefersDark);
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "siteTheme") {
+        document.body.classList.toggle("dark-mode", e.newValue === "dark");
+      }
+    });
+
+    // Sync visitor account & avatar
+    const accountLabel = document.getElementById("accountLabel");
+    const miniAvatarImg = document.getElementById("miniAvatarImg");
+    const miniAvatarFallback = document.getElementById("miniAvatarFallback");
+
+    let account = null;
+    try {
+      const raw = localStorage.getItem("siteAccount");
+      account = raw ? JSON.parse(raw) : null;
+    } catch (err) {
+      account = null;
+    }
+
+    if (account && (account.username || account.name)) {
+      accountLabel.textContent = account.username || account.name;
+      if (account.avatar) {
+        miniAvatarImg.src = account.avatar;
+        miniAvatarImg.classList.remove("hidden");
+        miniAvatarFallback.classList.add("hidden");
+      }
+    } else {
+      accountLabel.textContent = "Guest";
+    }
+
+    // Search filter
+    const searchInput = document.getElementById("gallerySearch");
+    const tiles = Array.from(document.querySelectorAll(".card-tile"));
+    const emptyGalleryMsg = document.getElementById("emptyGalleryMsg");
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      tiles.forEach((tile) => {
+        const title = (tile.dataset.title || tile.textContent).toLowerCase();
+        const note = (tile.dataset.note || "").toLowerCase();
+        const match = !query || title.includes(query) || note.includes(query);
+        tile.classList.toggle("hidden", !match);
+        if (match) visibleCount++;
+      });
+
+      emptyGalleryMsg.classList.toggle("hidden", visibleCount > 0);
+    });
+
+    // Preview modal
+    const modal = document.getElementById("previewModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalNote = document.getElementById("modalNote");
+    const modalImg = document.getElementById("modalImg");
+    const modalPlaceholder = document.getElementById("modalPlaceholder");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    tiles.forEach((tile) => {
+      tile.addEventListener("click", () => {
+        const title = tile.dataset.title || tile.textContent.trim();
+        const note = tile.dataset.note || "";
+        const img = tile.querySelector(".tile-img");
+
+        modalTitle.textContent = title;
+        modalNote.textContent = note;
+
+        if (img && img.style.display !== "none" && img.getAttribute("src")) {
+          modalImg.src = img.src;
+          modalImg.alt = title;
+          modalImg.classList.remove("hidden");
+          modalPlaceholder.classList.add("hidden");
+        } else {
+          modalImg.removeAttribute("src");
+          modalImg.classList.add("hidden");
+          modalPlaceholder.textContent = title + " Preview";
+          modalPlaceholder.classList.remove("hidden");
+        }
+
+        modal.classList.remove("hidden");
+      });
+    });
+
+    function closeModal() {
+      modal.classList.add("hidden");
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+        closeModal();
+      }
+    });
+  </script>
+  <footer class="split-footer">
+      <!-- your footer code -->
+    </footer>
+  </div>
+
+  <!-- Put your existing script(s) here -->
+  <script src="search.js"></script>
+</body>
+</html>

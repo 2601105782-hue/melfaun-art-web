@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Page — Melfauna</title>
+  <link rel="stylesheet" href="profile.css" />
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Page — Melfauna</title>
+  <link rel="icon" type="image/png" href="profile.jpg" />
+  <link rel="stylesheet" href="profile.css" />
+</head>
+</head>
+<body>
+  <div class="app-window">
+    <header class="top-header">
+      <div class="search-area">
+        <input
+          type="search"
+          id="profileSearch"
+          class="search-input"
+          placeholder="Search profile..."
+          aria-label="Search profile"
+        />
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+      </div>
+      <a href="user-profile.html" class="account-controls">
+        <span id="accountLabel" class="account-label">Guest</span>
+        <span class="profile-btn" aria-hidden="true">
+          <img id="miniAvatarImg" class="mini-avatar-img hidden" alt="" />
+          <span id="miniAvatarFallback">&#128100;</span>
+        </span>
+      </a>
+    </header>
+
+    <nav class="sub-nav" aria-label="Primary Navigation">
+      <div class="nav-links">
+        <a href="index.html" class="nav-pill">Front</a>
+        <a href="home.html" class="nav-pill">Home</a>
+        <a href="profile.html" class="nav-pill active">Profile</a>
+        <a href="about.html" class="nav-pill">About</a>
+        <a href="gallery.html" class="nav-pill">Gallery</a>
+        <a href="commission.html" class="nav-pill">Commission</a>
+        <a href="terms.html" class="nav-pill">Terms and Condition</a>
+        <a href="contacts.html" class="nav-pill">Contacts</a>
+      </div>
+      <a href="about.html" class="next-arrow" aria-label="Next Page">&#8594;</a>
+    </nav>
+
+    <main class="profile-main">
+      <div class="avatar-circle" aria-label="Melfauna Avatar">
+        <img
+          src="profile.jpg"
+          alt="Melfauna profile picture"
+          class="avatar-img"
+          onload="this.nextElementSibling.style.display='none'"
+          onerror="this.style.display='none'"
+        />
+        <span id="avatarInitial" class="avatar-fallback">M</span>
+      </div>
+
+      <section class="artist-profile">
+        <span class="creator-tag">Creator Profile</span>
+        <h1 id="artistName">Melfauna</h1>
+        <p id="artistBio" class="artist-bio">
+          Artist &amp; creator — welcome to my profile.
+        </p>
+
+        <div class="creator-meta">
+          <div class="meta-item">
+            <span class="meta-label">ROLE</span>
+            <span class="meta-value">Illustrator &amp; Digital Artist</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">COMMISSIONS</span>
+            <span class="meta-value">Open</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">GALLERY</span>
+            <span class="meta-value">25 Works</span>
+          </div>
+        </div>
+
+        
+
+        <p id="emptyProfileMsg" class="empty-msg hidden">No matching profile details found.</p>
+      </section>
+    </main>
+
+    
+
+  <script>
+    // Sync Dark Mode from Welcome Page (index.html)
+    const savedTheme = localStorage.getItem("siteTheme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.body.classList.toggle("dark-mode", savedTheme ? savedTheme === "dark" : prefersDark);
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "siteTheme") {
+        document.body.classList.toggle("dark-mode", e.newValue === "dark");
+      }
+    });
+
+    // Sync top-right visitor label & mini avatar only; keep Melfauna's creator profile intact
+    const accountLabel = document.getElementById("accountLabel");
+    const miniAvatarImg = document.getElementById("miniAvatarImg");
+    const miniAvatarFallback = document.getElementById("miniAvatarFallback");
+
+    let account = null;
+    try {
+      const raw = localStorage.getItem("siteAccount");
+      account = raw ? JSON.parse(raw) : null;
+    } catch (err) {
+      account = null;
+    }
+
+    if (account && (account.username || account.name)) {
+      accountLabel.textContent = account.username || account.name;
+      if (account.avatar) {
+        miniAvatarImg.src = account.avatar;
+        miniAvatarImg.classList.remove("hidden");
+        miniAvatarFallback.classList.add("hidden");
+      }
+    } else {
+      accountLabel.textContent = "Guest";
+    }
+
+    // Search filter across metadata cards and action buttons
+    const profileSearch = document.getElementById("profileSearch");
+    const filterableItems = Array.from(document.querySelectorAll(".meta-item, .profile-actions a"));
+    const emptyProfileMsg = document.getElementById("emptyProfileMsg");
+
+    profileSearch.addEventListener("input", () => {
+      const query = profileSearch.value.trim().toLowerCase();
+      let visible = 0;
+
+      filterableItems.forEach((item) => {
+        const match = !query || item.textContent.toLowerCase().includes(query);
+        item.classList.toggle("hidden", !match);
+        if (match) visible++;
+      });
+
+      emptyProfileMsg.classList.toggle("hidden", visible > 0);
+    });
+  </script>
+  <footer class="split-footer">
+      <!-- your footer code -->
+    </footer>
+  </div>
+
+  <!-- Put your existing script(s) here -->
+  <script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Front Page — Melfauna</title>
+  <link rel="icon" type="image/png" href="profile.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-window front-window">
+    <!-- Top Bar: Theme Toggle + Account Badge / Auth Button -->
+    <header class="front-header">
+      <div class="header-right">
+        <button type="button" id="themeToggle" class="theme-btn" aria-pressed="false">Dark Mode</button>
+        <span id="accountBadge" class="account-badge">Guest</span>
+        <a href="login.html" id="authBtn" class="btn-dark-pill">Log In</a>
+      </div>
+    </header>
+
+    <!-- Sub-nav Pills -->
+    <nav class="sub-nav" aria-label="Primary Navigation">
+      <div class="nav-links">
+        <a href="index.html" class="nav-pill active">Front</a>
+        <a href="home.html" class="nav-pill">Home</a>
+        <a href="profile.html" class="nav-pill">Profile</a>
+        <a href="about.html" class="nav-pill">About</a>
+        <a href="gallery.html" class="nav-pill">Gallery</a>
+        <a href="commission.html" class="nav-pill">Commission</a>
+        <a href="terms.html" class="nav-pill">Terms and Condition</a>
+        <a href="contacts.html" class="nav-pill">Contacts</a>
+      </div>
+      <a href="home.html" class="next-arrow" aria-label="Next Page">&#8594;</a>
+    </nav>
+
+    <!-- Main Front Layout -->
+    <div class="front-grid">
+      <div class="front-gif-box">
+        <img
+          src="frontvisual.gif"
+          alt="Front page GIF"
+          class="front-gif"
+        />
+      </div>
+
+      <main class="front-welcome">
+        <h1>WELCOME!!</h1>
+        <p id="welcomeText">Welcome to Melfauna's Webpage!!. Log in or sign up to create your account.</p>
+        <div class="welcome-actions">
+          <a href="login.html" class="btn-dark-pill">Log In / Sign Up</a>
+          <a href="home.html" class="btn-light-pill">Go to Home</a>
+        </div>
+      </main>
+
+      <div class="front-footer-left">
+        <span>Front &bull; Melfauna</span>
+      </div>
+
+      <footer class="front-footer-right"></footer>
+    </div>
+  </div>
+
+  <script>
+    // Dark mode toggle saved across pages
+    const themeToggle = document.getElementById("themeToggle");
+    function setDarkMode(isDark) {
+      document.body.classList.toggle("dark-mode", isDark);
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+      localStorage.setItem("siteTheme", isDark ? "dark" : "light");
+    }
+
+    const savedTheme = localStorage.getItem("siteTheme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setDarkMode(savedTheme ? savedTheme === "dark" : prefersDark);
+
+    themeToggle.addEventListener("click", () => {
+      setDarkMode(!document.body.classList.contains("dark-mode"));
+    });
+
+    // Account state
+    let savedUser = null;
+    try {
+      const rawUser = localStorage.getItem("siteAccount");
+      savedUser = rawUser ? JSON.parse(rawUser) : null;
+    } catch (err) {
+      savedUser = null;
+    }
+
+    if (savedUser && savedUser.username) {
+      document.getElementById("accountBadge").textContent = "Account: " + savedUser.username;
+      document.getElementById("welcomeText").textContent = "Welcome back, " + savedUser.username + "!";
+      const authBtn = document.getElementById("authBtn");
+      authBtn.textContent = "Log Out";
+      authBtn.href = "#";
+      authBtn.onclick = function (e) {
+        e.preventDefault();
+        localStorage.removeItem("siteAccount");
+        window.location.reload();
+      };
+    }
+  </script>
+  <script src="search.js"></script>
+</body>
+</html>

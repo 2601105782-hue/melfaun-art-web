@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Page — Melfauna</title>
+  <link rel="stylesheet" href="home.css" />
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Page — Melfauna</title>
+  <link rel="icon" type="image/png" href="profile.jpg" />
+  <link rel="stylesheet" href="home.css" />
+</head>
+</head>
+<body>
+  <div class="app-window">
+    <!-- Top Search Bar + Account Avatar -->
+    <header class="top-header">
+      <div class="search-area">
+        <input
+          type="search"
+          id="homeSearch"
+          class="search-input"
+          placeholder="Search highlights..."
+          aria-label="Search highlights"
+        />
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+      </div>
+      <a href="user-profile.html" class="account-controls">
+        <span id="accountLabel" class="account-label">Guest</span>
+        <span class="profile-btn" aria-hidden="true">
+          <img id="miniAvatarImg" class="mini-avatar-img hidden" alt="" />
+          <span id="miniAvatarFallback">&#128100;</span>
+        </span>
+      </a>
+    </header>
+
+    <!-- Page Buttons Below the Search Bar -->
+    <nav class="sub-nav" aria-label="Primary Navigation">
+      <div class="nav-links">
+        <a href="index.html" class="nav-pill">Front</a>
+        <a href="home.html" class="nav-pill active">Home</a>
+        <a href="profile.html" class="nav-pill">Profile</a>
+        <a href="about.html" class="nav-pill">About</a>
+        <a href="gallery.html" class="nav-pill">Gallery</a>
+        <a href="commission.html" class="nav-pill">Commission</a>
+        <a href="terms.html" class="nav-pill">Terms and Condition</a>
+        <a href="contacts.html" class="nav-pill">Contacts</a>
+      </div>
+      <a href="profile.html" class="next-arrow" aria-label="Next Page">&#8594;</a>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <main class="home-body">
+      <!-- Welcome Hero Card -->
+      <section class="hero-card">
+        <div class="hero-text">
+          <h1 id="homeGreeting">Welcome to Melfauna's Hub!</h1>
+          <p id="homeAccountStatus">You are browsing as a guest. Log in to create an account.</p>
+        </div>
+        <div class="quick-links">
+          <a href="user-profile.html" class="nav-pill">My Account</a>
+          <a href="login.html" id="loginLogoutLink" class="nav-pill secondary">Log In</a>
+        </div>
+      </section>
+
+      <!-- 3-Column Feature Cards -->
+      <section class="feature-grid" aria-label="Site Highlights">
+        <article class="feature-card">
+          <span class="card-tag">ARTWORK</span>
+          <h2>Gallery Showcase</h2>
+          <p>Browse 25 curated illustrations, character sheets, and personal pieces.</p>
+          <a href="gallery.html" class="card-btn">Explore Gallery</a>
+        </article>
+
+        <article class="feature-card">
+          <span class="card-tag status-open">STATUS: OPEN</span>
+          <h2>Commissions</h2>
+          <p>Custom portraits, chibis, and full-body character art. Check pricing and rules.</p>
+          <a href="commission.html" class="card-btn">Request Slot</a>
+        </article>
+
+        <article class="feature-card">
+          <span class="card-tag">CREATOR</span>
+          <h2>Meet Melfauna</h2>
+          <p>Learn about my art style, tools, social links, and terms of service.</p>
+          <a href="profile.html" class="card-btn">View Profile</a>
+        </article>
+      </section>
+
+      <p id="emptyHomeMsg" class="empty-msg hidden">No highlights match your search.</p>
+
+      <!-- Latest Update Strip -->
+      <section class="update-bar" aria-label="Latest Updates">
+        <span class="update-badge">NEW</span>
+        <p>November 2026 Gallery &amp; Commission sheet updated — read the Terms before ordering!</p>
+        <a href="terms.html" class="update-link">Read Terms &rarr;</a>
+      </section>
+    </main>
+
+    <footer class="bottom-bar">
+      <span>Home &bull; Melfauna</span>
+      
+    </footer>
+  </div>
+
+  <script>
+    // Sync Dark Mode from Welcome Page (index.html)
+    const savedTheme = localStorage.getItem("siteTheme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.body.classList.toggle("dark-mode", savedTheme ? savedTheme === "dark" : prefersDark);
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "siteTheme") {
+        document.body.classList.toggle("dark-mode", e.newValue === "dark");
+      }
+    });
+
+    // Account & mini-avatar sync
+    const accountLabel = document.getElementById("accountLabel");
+    const miniAvatarImg = document.getElementById("miniAvatarImg");
+    const miniAvatarFallback = document.getElementById("miniAvatarFallback");
+    const homeGreeting = document.getElementById("homeGreeting");
+    const homeAccountStatus = document.getElementById("homeAccountStatus");
+    const loginLogoutLink = document.getElementById("loginLogoutLink");
+
+    let account = null;
+    try {
+      const raw = localStorage.getItem("siteAccount");
+      account = raw ? JSON.parse(raw) : null;
+    } catch (err) {
+      account = null;
+    }
+
+    if (account && (account.username || account.name)) {
+      const username = account.username || account.name;
+      accountLabel.textContent = username;
+      homeGreeting.textContent = "Welcome back, " + username + "!";
+      homeAccountStatus.textContent =
+        "Logged in as @" + username.toLowerCase().replace(/\s+/g, "") + ". Visit your account to view your profile.";
+
+      if (account.avatar) {
+        miniAvatarImg.src = account.avatar;
+        miniAvatarImg.classList.remove("hidden");
+        miniAvatarFallback.classList.add("hidden");
+      }
+
+      loginLogoutLink.textContent = "Log Out";
+      loginLogoutLink.href = "#";
+      loginLogoutLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        localStorage.removeItem("siteAccount");
+        window.location.reload();
+      });
+    } else {
+      accountLabel.textContent = "Guest";
+      homeGreeting.textContent = "Welcome to Melfauna's Hub!";
+      homeAccountStatus.textContent = "You are browsing as a guest. Log in to create an account.";
+      loginLogoutLink.textContent = "Log In";
+      loginLogoutLink.href = "login.html";
+    }
+
+    // Search filter for feature cards
+    const homeSearch = document.getElementById("homeSearch");
+    const featureCards = Array.from(document.querySelectorAll(".feature-card"));
+    const emptyHomeMsg = document.getElementById("emptyHomeMsg");
+
+    homeSearch.addEventListener("input", () => {
+      const query = homeSearch.value.trim().toLowerCase();
+      let visible = 0;
+
+      featureCards.forEach((card) => {
+        const match = !query || card.textContent.toLowerCase().includes(query);
+        card.classList.toggle("hidden", !match);
+        if (match) visible++;
+      });
+
+      emptyHomeMsg.classList.toggle("hidden", visible > 0);
+    });
+  </script>
+  <footer class="split-footer">
+      <!-- your footer code -->
+    </footer>
+  </div>
+
+  <!-- Put your existing script(s) here -->
+  <script src="search.js"></script>
+</body>
+</html>

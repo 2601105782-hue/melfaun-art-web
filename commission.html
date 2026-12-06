@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commission — Melfauna</title>
+  <link rel="stylesheet" href="commission.css" />
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commission Page — Melfauna</title>
+  <link rel="icon" type="image/png" href="profile.jpg" />
+  <link rel="stylesheet" href="commission.css" />
+</head>
+</head>
+<body>
+  <div class="app-window">
+    <header class="top-header">
+      <div class="search-area">
+        <input
+          type="search"
+          id="commissionSearch"
+          class="search-input"
+          placeholder="Search commission styles & info..."
+          aria-label="Search commission styles and info"
+        />
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+      </div>
+      <a href="user-profile.html" class="account-controls">
+        <span id="accountLabel" class="account-label">Guest</span>
+        <span class="profile-btn" aria-hidden="true">
+          <img id="miniAvatarImg" class="mini-avatar-img hidden" alt="" />
+          <span id="miniAvatarFallback">&#128100;</span>
+        </span>
+      </a>
+    </header>
+
+    <nav class="sub-nav" aria-label="Primary Navigation">
+      <div class="nav-links">
+        <a href="index.html" class="nav-pill">Front</a>
+        <a href="home.html" class="nav-pill">Home</a>
+        <a href="profile.html" class="nav-pill">Profile</a>
+        <a href="about.html" class="nav-pill">About</a>
+        <a href="gallery.html" class="nav-pill">Gallery</a>
+        <a href="commission.html" class="nav-pill active">Commission</a>
+        <a href="terms.html" class="nav-pill">Terms and Condition</a>
+        <a href="contacts.html" class="nav-pill">Contacts</a>
+      </div>
+      <a href="terms.html" class="next-arrow" aria-label="Next Page">&#8594;</a>
+    </nav>
+
+    <main class="commission-main">
+      <!-- Left Column (Wider): Single Photo Box -->
+      <aside class="tiers-panel" aria-label="Commission Showcase Photo">
+        <div class="left-photo-box">
+          <img
+            src="comsheet.jpg"
+            alt="Melfauna commission showcase artwork"
+            class="commission-photo-img"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <div class="photo-placeholder">
+            <span class="placeholder-icon">&#127912;</span>
+            <p class="placeholder-title">Add Commission Photo Here</p>
+            <p class="placeholder-sub">Save your image in your project folder and update its filename in src.</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Available Styles, Commission Info & Inquiry Form -->
+      <section class="request-panel" aria-label="Commission Information and Request">
+        <div class="panel-heading">
+          <span class="section-tag">COMMISSION INFO</span>
+          <h1>Available Styles &amp; Details</h1>
+          <p class="panel-sub">
+            Status: <strong>Open</strong> &bull; Choose a style below to fill your request. Please read the
+            <a href="terms.html" class="inline-link">Terms and Condition</a> before ordering.
+          </p>
+        </div>
+
+        <div id="tierList" class="tier-list">
+          <article class="tier-card" data-type="Bust / Icon">
+            <div class="tier-top">
+              <h2>Bust / Icon / Headshot</h2>
+              <span class="price-pill">$20</span>
+            </div>
+            <p>Chest-up character portrait with soft shading and a clean background.</p>
+            <div class="tier-card-footer">
+              <button type="button" class="select-tier-btn" data-tier="Bust / Icon">Select Style</button>
+            </div>
+          </article>
+
+          <article class="tier-card" data-type="Half-Body">
+            <div class="tier-top">
+              <h2>Half-Body</h2>
+              <span class="price-pill">$35</span>
+            </div>
+            <p>Waist-up illustration with expressive pose, outfit details, and lighting.</p>
+            <div class="tier-card-footer">
+              <button type="button" class="select-tier-btn" data-tier="Half-Body">Select Style</button>
+            </div>
+          </article>
+
+          <article class="tier-card" data-type="Full Illustration">
+            <div class="tier-top">
+              <h2>Full Illustration</h2>
+              <span class="price-pill">$55</span>
+            </div>
+            <p>Complete character piece with mood lighting, props, and a themed scene.</p>
+            <div class="tier-card-footer">
+              <button type="button" class="select-tier-btn" data-tier="Full Illustration">Select Style</button>
+            </div>
+          </article>
+        </div>
+
+        <p id="emptyCommissionMsg" class="empty-msg hidden">No matching commission styles found.</p>
+
+        <div class="commission-notes-box">
+          <h2>How to Order &amp; What to Include</h2>
+          <ul class="info-list">
+            <li>Share clear visual references (moodboards, character sheets, or poses) along with your idea.</li>
+            <li>Rough sketch approval happens before lineart and final coloring begin.</li>
+            <li>For commercial use, rush requests, or revisions, check <a href="terms.html" class="inline-link">Terms and Condition</a>.</li>
+          </ul>
+        </div>
+
+        <form id="commissionForm" class="commission-form">
+          <div class="form-row">
+            <label for="clientName">Your Name / Handle</label>
+            <input type="text" id="clientName" class="form-input" placeholder="e.g. @visitor" required />
+          </div>
+
+          <div class="form-row">
+            <label for="clientContact">Contact (Email / Discord / Instagram)</label>
+            <input type="text" id="clientContact" class="form-input" placeholder="Where should Melfauna reply?" required />
+          </div>
+
+          <div class="form-row">
+            <label for="commissionStyle">Selected Style</label>
+            <select id="commissionStyle" class="form-input">
+              <option value="Bust / Icon">Bust / Icon ($20)</option>
+              <option value="Half-Body">Half-Body ($35)</option>
+              <option value="Full Illustration">Full Illustration ($55)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="commissionDetails">Character &amp; Scene Details</label>
+            <textarea
+              id="commissionDetails"
+              class="form-textarea"
+              rows="3"
+              placeholder="Describe your character, outfit, vibe, and reference links..."
+              required
+            ></textarea>
+          </div>
+
+          <label class="terms-check">
+            <input type="checkbox" id="agreeTerms" required />
+            <span>I have read and agree to the <a href="terms.html" class="inline-link">Terms and Condition</a>.</span>
+          </label>
+
+          <p id="commissionStatus" class="status-msg" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">Submit Inquiry</button>
+            <a href="gallery.html" class="secondary-btn">Back to Gallery</a>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="commission-footer">
+      <div class="footer-left">
+        <a href="gallery.html" class="footer-pill">Gallery</a>
+      </div>
+      <div class="footer-right">
+        <span>Commission &bull; Melfauna</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Sync Dark Mode from Welcome Page (index.html)
+    const savedTheme = localStorage.getItem("siteTheme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.body.classList.toggle("dark-mode", savedTheme ? savedTheme === "dark" : prefersDark);
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "siteTheme") {
+        document.body.classList.toggle("dark-mode", e.newValue === "dark");
+      }
+    });
+
+    // Sync visitor account & avatar
+    const accountLabel = document.getElementById("accountLabel");
+    const miniAvatarImg = document.getElementById("miniAvatarImg");
+    const miniAvatarFallback = document.getElementById("miniAvatarFallback");
+    const clientNameInput = document.getElementById("clientName");
+    const clientContactInput = document.getElementById("clientContact");
+
+    let account = null;
+    try {
+      const raw = localStorage.getItem("siteAccount");
+      account = raw ? JSON.parse(raw) : null;
+    } catch (err) {
+      account = null;
+    }
+
+    if (account && (account.username || account.name)) {
+      const displayName = account.username || account.name;
+      accountLabel.textContent = displayName;
+      if (!clientNameInput.value) {
+        clientNameInput.value = displayName;
+      }
+      if (account.email && !clientContactInput.value) {
+        clientContactInput.value = account.email;
+      }
+      if (account.avatar) {
+        miniAvatarImg.src = account.avatar;
+        miniAvatarImg.classList.remove("hidden");
+        miniAvatarFallback.classList.add("hidden");
+      }
+    } else {
+      accountLabel.textContent = "Guest";
+    }
+
+    // Filter style cards via search bar
+    const searchInput = document.getElementById("commissionSearch");
+    const tierCards = Array.from(document.querySelectorAll(".tier-card"));
+    const emptyCommissionMsg = document.getElementById("emptyCommissionMsg");
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+
+      tierCards.forEach((card) => {
+        const text = card.textContent.toLowerCase();
+        const match = !query || text.includes(query);
+        card.classList.toggle("hidden", !match);
+        if (match) visible++;
+      });
+
+      emptyCommissionMsg.classList.toggle("hidden", visible > 0);
+    });
+
+    // Select Style button syncs dropdown & highlights chosen style
+    const commissionStyleSelect = document.getElementById("commissionStyle");
+
+    document.querySelectorAll(".select-tier-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.tier;
+        commissionStyleSelect.value = chosen;
+
+        tierCards.forEach((card) => {
+          card.classList.toggle("selected", card.dataset.type === chosen);
+        });
+
+        commissionStyleSelect.focus();
+      });
+    });
+
+    // Handle inquiry submission
+    const commissionForm = document.getElementById("commissionForm");
+    const commissionStatus = document.getElementById("commissionStatus");
+
+    commissionForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const inquiry = {
+        name: clientNameInput.value.trim(),
+        contact: clientContactInput.value.trim(),
+        style: commissionStyleSelect.value,
+        details: document.getElementById("commissionDetails").value.trim(),
+        submittedAt: new Date().toLocaleDateString()
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem("commissionInquiries") || "[]");
+        existing.push(inquiry);
+        localStorage.setItem("commissionInquiries", JSON.stringify(existing));
+      } catch (err) {
+        // Ignore storage quota issues
+      }
+
+      commissionStatus.textContent =
+        "Inquiry saved for " + inquiry.style + "! Reach out to Melfauna via Contacts if needed.";
+      commissionForm.reset();
+
+      if (account && (account.username || account.name)) {
+        clientNameInput.value = account.username || account.name;
+      }
+      if (account && account.email) {
+        clientContactInput.value = account.email;
+      }
+    });
+  </script>
+  <footer class="split-footer">
+      <!-- your footer code -->
+    </footer>
+  </div>
+
+  <!-- Put your existing script(s) here -->
+  <script src="search.js"></script>
+</body>
+</html>
