@@ -337,7 +337,7 @@
     </footer>
   </div>
 
-  <!-- Simple Preview Modal -->
+  
   <div id="previewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-preview-box">
@@ -354,7 +354,7 @@
   </div>
 
   <script>
-    // Sync Dark Mode from Welcome Page (index.html)
+    
     const savedTheme = localStorage.getItem("siteTheme");
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     document.body.classList.toggle("dark-mode", savedTheme ? savedTheme === "dark" : prefersDark);
@@ -365,7 +365,7 @@
       }
     });
 
-    // Sync visitor account & avatar
+   
     const accountLabel = document.getElementById("accountLabel");
     const miniAvatarImg = document.getElementById("miniAvatarImg");
     const miniAvatarFallback = document.getElementById("miniAvatarFallback");
@@ -389,7 +389,7 @@
       accountLabel.textContent = "Guest";
     }
 
-    // Search filter
+    
     const searchInput = document.getElementById("gallerySearch");
     const tiles = Array.from(document.querySelectorAll(".card-tile"));
     const emptyGalleryMsg = document.getElementById("emptyGalleryMsg");
@@ -409,7 +409,7 @@
       emptyGalleryMsg.classList.toggle("hidden", visibleCount > 0);
     });
 
-    // Preview modal
+   
     const modal = document.getElementById("previewModal");
     const modalTitle = document.getElementById("modalTitle");
     const modalNote = document.getElementById("modalNote");
@@ -457,11 +457,11 @@
     });
   </script>
   <footer class="split-footer">
-      <!-- your footer code -->
+      
     </footer>
   </div>
 
-  <!-- Put your existing script(s) here -->
+ 
   <script src="search.js"></script>
 </body>
 </html>

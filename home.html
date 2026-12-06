@@ -15,7 +15,7 @@
 </head>
 <body>
   <div class="app-window">
-    <!-- Top Search Bar + Account Avatar -->
+   
     <header class="top-header">
       <div class="search-area">
         <input
@@ -36,7 +36,7 @@
       </a>
     </header>
 
-    <!-- Page Buttons Below the Search Bar -->
+   
     <nav class="sub-nav" aria-label="Primary Navigation">
       <div class="nav-links">
         <a href="index.html" class="nav-pill">Front</a>
@@ -51,9 +51,9 @@
       <a href="profile.html" class="next-arrow" aria-label="Next Page">&#8594;</a>
     </nav>
 
-    <!-- Main Dashboard Content -->
+   
     <main class="home-body">
-      <!-- Welcome Hero Card -->
+      
       <section class="hero-card">
         <div class="hero-text">
           <h1 id="homeGreeting">Welcome to Melfauna's Hub!</h1>
@@ -65,7 +65,7 @@
         </div>
       </section>
 
-      <!-- 3-Column Feature Cards -->
+     
       <section class="feature-grid" aria-label="Site Highlights">
         <article class="feature-card">
           <span class="card-tag">ARTWORK</span>
@@ -91,7 +91,7 @@
 
       <p id="emptyHomeMsg" class="empty-msg hidden">No highlights match your search.</p>
 
-      <!-- Latest Update Strip -->
+     
       <section class="update-bar" aria-label="Latest Updates">
         <span class="update-badge">NEW</span>
         <p>November 2026 Gallery &amp; Commission sheet updated — read the Terms before ordering!</p>
@@ -106,7 +106,7 @@
   </div>
 
   <script>
-    // Sync Dark Mode from Welcome Page (index.html)
+    
     const savedTheme = localStorage.getItem("siteTheme");
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     document.body.classList.toggle("dark-mode", savedTheme ? savedTheme === "dark" : prefersDark);
@@ -117,7 +117,7 @@
       }
     });
 
-    // Account & mini-avatar sync
+    
     const accountLabel = document.getElementById("accountLabel");
     const miniAvatarImg = document.getElementById("miniAvatarImg");
     const miniAvatarFallback = document.getElementById("miniAvatarFallback");
@@ -161,7 +161,7 @@
       loginLogoutLink.href = "login.html";
     }
 
-    // Search filter for feature cards
+   
     const homeSearch = document.getElementById("homeSearch");
     const featureCards = Array.from(document.querySelectorAll(".feature-card"));
     const emptyHomeMsg = document.getElementById("emptyHomeMsg");
@@ -180,11 +180,11 @@
     });
   </script>
   <footer class="split-footer">
-      <!-- your footer code -->
+      
     </footer>
   </div>
 
-  <!-- Put your existing script(s) here -->
+ 
   <script src="search.js"></script>
 </body>
 </html>

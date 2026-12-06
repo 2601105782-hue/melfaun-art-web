@@ -49,7 +49,7 @@
         <p class="sidebar-sub">Tap any channel banner below to open my account directly.</p>
 
         <div id="channelList" class="channel-list">
-          <!-- Instagram -->
+         
           <a
             href="https://www.instagram.com/melfauna?gwpx=MXJ1cjIxenduajducw=="
             target="_blank"
@@ -72,7 +72,7 @@
             <span class="channel-action-tag">Open &#8599;</span>
           </a>
 
-          <!-- Discord -->
+         
           <a
             href="https://discord.gg/eJUvFUHUt4"
             target="_blank"
@@ -93,7 +93,7 @@
             <span class="channel-action-tag">Open &#8599;</span>
           </a>
 
-          <!-- TikTok -->
+          
           <a
             href="https://www.tiktok.com/@mel_fauna?_r=1&_t=ZS-9BpAGGU8xAF"
             target="_blank"
@@ -114,7 +114,7 @@
             <span class="channel-action-tag">Open &#8599;</span>
           </a>
 
-          <!-- Email -->
+          
           <a
             href="mailto:akaciagrel@gmail.com"
             class="side-pill"
@@ -150,7 +150,7 @@
   </div>
 
   <script>
-    // Sync Dark Mode from Welcome Page (index.html)
+    
     const savedTheme = localStorage.getItem("siteTheme");
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     document.body.classList.toggle("dark-mode", savedTheme ? savedTheme === "dark" : prefersDark);
@@ -161,7 +161,7 @@
       }
     });
 
-    // Sync visitor account & avatar
+   
     const accountLabel = document.getElementById("accountLabel");
     const miniAvatarImg = document.getElementById("miniAvatarImg");
     const miniAvatarFallback = document.getElementById("miniAvatarFallback");
@@ -185,7 +185,7 @@
       accountLabel.textContent = "Guest";
     }
 
-    // Filter channel banners via top search bar
+    
     const searchInput = document.getElementById("contactsSearch");
     const sidePills = Array.from(document.querySelectorAll(".side-pill"));
     const emptyChannelMsg = document.getElementById("emptyChannelMsg");
@@ -204,11 +204,11 @@
     });
   </script>
   <footer class="split-footer">
-      <!-- your footer code -->
+     
     </footer>
   </div>
 
-  <!-- Put your existing script(s) here -->
+ 
   <script src="search.js"></script>
 </body>
 </html>

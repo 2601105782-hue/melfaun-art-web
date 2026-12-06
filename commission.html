@@ -50,7 +50,7 @@
     </nav>
 
     <main class="commission-main">
-      <!-- Left Column (Wider): Single Photo Box -->
+      
       <aside class="tiers-panel" aria-label="Commission Showcase Photo">
         <div class="left-photo-box">
           <img
@@ -68,7 +68,7 @@
         </div>
       </aside>
 
-      <!-- Right Column: Available Styles, Commission Info & Inquiry Form -->
+     
       <section class="request-panel" aria-label="Commission Information and Request">
         <div class="panel-heading">
           <span class="section-tag">COMMISSION INFO</span>
@@ -182,7 +182,7 @@
   </div>
 
   <script>
-    // Sync Dark Mode from Welcome Page (index.html)
+   
     const savedTheme = localStorage.getItem("siteTheme");
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     document.body.classList.toggle("dark-mode", savedTheme ? savedTheme === "dark" : prefersDark);
@@ -193,7 +193,7 @@
       }
     });
 
-    // Sync visitor account & avatar
+   
     const accountLabel = document.getElementById("accountLabel");
     const miniAvatarImg = document.getElementById("miniAvatarImg");
     const miniAvatarFallback = document.getElementById("miniAvatarFallback");
@@ -226,7 +226,7 @@
       accountLabel.textContent = "Guest";
     }
 
-    // Filter style cards via search bar
+    
     const searchInput = document.getElementById("commissionSearch");
     const tierCards = Array.from(document.querySelectorAll(".tier-card"));
     const emptyCommissionMsg = document.getElementById("emptyCommissionMsg");
@@ -245,7 +245,7 @@
       emptyCommissionMsg.classList.toggle("hidden", visible > 0);
     });
 
-    // Select Style button syncs dropdown & highlights chosen style
+    
     const commissionStyleSelect = document.getElementById("commissionStyle");
 
     document.querySelectorAll(".select-tier-btn").forEach((btn) => {
@@ -261,7 +261,7 @@
       });
     });
 
-    // Handle inquiry submission
+   
     const commissionForm = document.getElementById("commissionForm");
     const commissionStatus = document.getElementById("commissionStatus");
 
@@ -281,7 +281,7 @@
         existing.push(inquiry);
         localStorage.setItem("commissionInquiries", JSON.stringify(existing));
       } catch (err) {
-        // Ignore storage quota issues
+       
       }
 
       commissionStatus.textContent =
@@ -297,11 +297,11 @@
     });
   </script>
   <footer class="split-footer">
-      <!-- your footer code -->
+     
     </footer>
   </div>
 
-  <!-- Put your existing script(s) here -->
+  
   <script src="search.js"></script>
 </body>
 </html>

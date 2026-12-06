@@ -149,7 +149,7 @@ body.dark-mode .search-box input::placeholder {
   display: none !important;
 }
 
-/* Sub-nav Pills */
+
 .sub-nav {
   padding: 12px 20px;
   background-color: var(--bubblegum);
@@ -190,7 +190,7 @@ body:not(.dark-mode) .nav-pill.active {
   color: var(--ink-dark);
 }
 
-/* Visitor Profile Header */
+
 .profile-header {
   padding: 24px 28px;
   display: flex;

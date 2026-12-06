@@ -21,7 +21,7 @@
         <div class="visual-fallback" aria-hidden="true">&#10024;</div>
       </div>
 
-      <!-- Right Form Box -->
+      
       <div class="login-panel">
         <div class="avatar-icon" aria-hidden="true">&#128100;</div>
 
@@ -54,12 +54,12 @@
 
           <p id="statusMsg" class="status-msg" aria-live="polite"></p>
 
-          <!-- Wide Primary Pill Button -->
+          
           <button type="submit" id="primarySubmitBtn" class="pill-btn-dark">
             Log In
           </button>
 
-          <!-- Two Smaller Secondary Pill Buttons at Bottom -->
+        
           <div class="pill-row">
             <button type="button" id="toggleSignUpBtn" class="pill-btn-white">
               Sign Up
@@ -74,7 +74,7 @@
   </main>
 
   <script>
-    // Sync Dark Mode from Welcome Page (index.html)
+   
     const savedTheme = localStorage.getItem("siteTheme");
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     document.body.classList.toggle("dark-mode", savedTheme ? savedTheme === "dark" : prefersDark);

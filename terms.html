@@ -161,7 +161,7 @@
   </div>
 
   <script>
-    // Sync Dark Mode from Welcome Page (index.html)
+    
     const savedTheme = localStorage.getItem("siteTheme");
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     document.body.classList.toggle("dark-mode", savedTheme ? savedTheme === "dark" : prefersDark);
@@ -172,7 +172,7 @@
       }
     });
 
-    // Sync visitor account & avatar
+   
     const accountLabel = document.getElementById("accountLabel");
     const miniAvatarImg = document.getElementById("miniAvatarImg");
     const miniAvatarFallback = document.getElementById("miniAvatarFallback");
@@ -196,7 +196,7 @@
       accountLabel.textContent = "Guest";
     }
 
-    // Search filter for Terms cards
+    
     const searchInput = document.getElementById("termsSearch");
     const termCards = Array.from(document.querySelectorAll(".term-card"));
     const emptyTermsMsg = document.getElementById("emptyTermsMsg");
@@ -215,11 +215,11 @@
     });
   </script>
   <footer class="split-footer">
-      <!-- your footer code -->
+      
     </footer>
   </div>
 
-  <!-- Put your existing script(s) here -->
+ 
   <script src="search.js"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 </head>
 <body>
   <div class="app-window front-window">
-    <!-- Top Bar: Theme Toggle + Account Badge / Auth Button -->
+   
     <header class="front-header">
       <div class="header-right">
         <button type="button" id="themeToggle" class="theme-btn" aria-pressed="false">Dark Mode</button>
@@ -18,7 +18,7 @@
       </div>
     </header>
 
-    <!-- Sub-nav Pills -->
+   
     <nav class="sub-nav" aria-label="Primary Navigation">
       <div class="nav-links">
         <a href="index.html" class="nav-pill active">Front</a>
@@ -33,7 +33,7 @@
       <a href="home.html" class="next-arrow" aria-label="Next Page">&#8594;</a>
     </nav>
 
-    <!-- Main Front Layout -->
+   
     <div class="front-grid">
       <div class="front-gif-box">
         <img
@@ -61,7 +61,7 @@
   </div>
 
   <script>
-    // Dark mode toggle saved across pages
+    
     const themeToggle = document.getElementById("themeToggle");
     function setDarkMode(isDark) {
       document.body.classList.toggle("dark-mode", isDark);
@@ -78,7 +78,7 @@
       setDarkMode(!document.body.classList.contains("dark-mode"));
     });
 
-    // Account state
+    
     let savedUser = null;
     try {
       const rawUser = localStorage.getItem("siteAccount");

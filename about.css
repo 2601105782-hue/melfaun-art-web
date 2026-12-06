@@ -70,7 +70,7 @@ body.dark-mode::before {
   box-shadow: 0 14px 32px var(--window-shadow);
 }
 
-/* Top Bar */
+
 .front-header {
   display: flex;
   justify-content: flex-end;
@@ -144,7 +144,7 @@ body:not(.dark-mode) .btn-dark-pill:hover {
   color: var(--ink-dark);
 }
 
-/* Sub-nav Pills */
+
 .sub-nav {
   display: flex;
   justify-content: space-between;
@@ -202,7 +202,7 @@ body:not(.dark-mode) .nav-pill.active {
   flex-shrink: 0;
 }
 
-/* Main Front Grid */
+
 .front-grid {
   flex: 1;
   display: grid;
@@ -280,7 +280,6 @@ body:not(.dark-mode) .nav-pill.active {
   align-items: center;
 }
 
-/* Tablet Breakpoint */
 @media (max-width: 900px) {
   body {
     padding: 12px;
@@ -312,7 +311,7 @@ body:not(.dark-mode) .nav-pill.active {
   }
 }
 
-/* Mobile Breakpoint */
+
 @media (max-width: 600px) {
   body {
     padding: 8px;
